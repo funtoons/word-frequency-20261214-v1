@@ -1,7 +1,9 @@
 const fs = require('node:fs');
 
-const name = fs.readdirSync('/input')[0];
-const buf = fs.readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = fs.readdirSync(inDir)[0];
+const buf = fs.readFileSync(inDir + '/' + name);
 const n = buf.length;
 
 // Open-addressing hash table over word bytes in buf: no string is
@@ -121,4 +123,4 @@ for (let k = 0; k < top.length; k++) {
   const idx = top[k];
   out += buf.toString('latin1', starts[idx], starts[idx] + lens[idx]) + ' ' + counts[idx] + '\n';
 }
-fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', out);
+fs.writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out);
